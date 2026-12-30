@@ -55,6 +55,20 @@ By tier on the test split (top-1): easy graph-llm 0.75 / docs-llm 1.00 / rules 1
 
 Per-scenario results, including every miss, are in `bench/results/test-*.json` and `bench/results/extended-*.json`.
 
+## Two causes at once (added Dec 30, 2026)
+Until now a storm with two causes could only end in "undetermined". The Lead now also calls `rank_cause_pairs`: every pair of suspects is scored like one big failure, a recent deploy counts a little, and a pair needs to be clearly better than any single cause and than the next pair. The numbers in it were chosen on other seeds of the same failure model. The new split `double` (60 storms with two causes, 60 with one, SHA-256 `ab2e04b8...`) was frozen before its first run.
+
+| graph-rules, no model | before | now |
+|---|---|---|
+| two causes: both named | 0/60 | **40/60** |
+| two causes: "I don't know" | 46/60 | 12/60 |
+| two causes: wrong or only half right | 14/60 | 8/60 |
+| one cause: top-1 | 0.917 | 0.917 |
+
+On the older splits nothing changes for single causes (test 0.889, extended 0.873). Both causes are now named in 2 of 2 and 4 of 5 of their two-cause storms. The tables above are the original runs from October, where naming two causes was not possible. The model was not run again, so there are no new numbers for graph-llm and docs-llm.
+
+The usual warning: the storms come from our own failure model, and it always puts a deploy on both culprits.
+
 ## Dev-split results with the real model (Oct 15; practice scenarios only, NOT the evidence)
 Prompts were still being fixed during this run, so treat it as a smoke test.
 

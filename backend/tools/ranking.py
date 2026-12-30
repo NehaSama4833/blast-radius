@@ -79,12 +79,8 @@ def describe(r, n_alerting):
     return s
 
 
-def rank_root_causes(graph, alerting, top_k=5, mode="f1") -> ToolResult:
-    alerting = sorted(set(alerting))
-    if not alerting:
-        raise ValueError("alerting must list at least one service")
-    require_services(graph, alerting)
-
+def _walk(graph, alerting):
+    """Who could explain which alerts, and a function that fetches what a batch of candidates predicts."""
     expl = rows(graph, """
         UNWIND $alerting AS name
         MATCH (a:Service {name: name})-[:DEPENDS_ON*0..6 {kind: 'sync'}]->(c:Service)
@@ -113,6 +109,16 @@ def rank_root_causes(graph, alerting, top_k=5, mode="f1") -> ToolResult:
             RETURN cname, collect(DISTINCT u.name)""", {"c": batch}):
             out[c] |= set(us)
         return out
+    return explains, cands, meta, fetch_predicts
+
+
+def rank_root_causes(graph, alerting, top_k=5, mode="f1") -> ToolResult:
+    alerting = sorted(set(alerting))
+    if not alerting:
+        raise ValueError("alerting must list at least one service")
+    require_services(graph, alerting)
+
+    explains, cands, meta, fetch_predicts = _walk(graph, alerting)
 
     # Exact branch-and-bound: precision <= 1, so a candidate's score can never beat F1(coverage, 1) = 2c/(1+c)
     # (or c itself in coverage mode). Visit candidates by coverage, stop once that bound falls strictly below the
@@ -154,3 +160,63 @@ def rank_root_causes(graph, alerting, top_k=5, mode="f1") -> ToolResult:
               if best_cov < MULTI_CAUSE_THRESHOLD else None))
     cites = [cite("Service", a) for a in alerting] + [cite("Service", r["candidate"]) for r in top]
     return ToolResult(data, cites, {"tool": "rank_root_causes", "params": {"alerting": alerting, "top_k": top_k}})
+
+
+SECOND_CAUSE = 0.1     # what a second cause has to add before we believe in it, and what a recent deploy is worth
+PAIR_GAP = 0.02        # the best pair must beat the next one by this much, otherwise it stays "cannot tell"
+MAX_PAIR_CANDIDATES = 120
+
+
+def best_pair(alerting, explains, predicts, meta, changed, min_unique=2, floor=0.7):
+    """Two things broke at once: which two services explain the storm together? Pure function.
+
+    Every pair is scored like one big failure: F1 of (alerts it explains, alerts it predicts), plus a little for each service
+    that was just deployed. Both must explain at least `min_unique` alerts the other one does not, so one flaky alert never
+    becomes a "second cause". Returns None when a single cause is as good, or when two pairs are too close to call."""
+    alerting = set(alerting)
+    single = max((r["score"] + SECOND_CAUSE * (r["candidate"] in changed) for r in score_candidates(alerting, explains, predicts, meta)), default=0)
+    pairs, names = [], sorted(explains)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            own_a, own_b = (set(explains[a]) & alerting) - set(predicts[b]), (set(explains[b]) & alerting) - set(predicts[a])
+            if len(own_a) < min_unique or len(own_b) < min_unique:
+                continue
+            both = set(predicts[a]) | set(predicts[b])
+            hit = len(alerting & both)
+            score = f1(hit / len(alerting), hit / len(both)) + SECOND_CAUSE * ((a in changed) + (b in changed) - 1)
+            silent = (not meta[a]["monitored"]) + (not meta[b]["monitored"])
+            pairs.append((round(score, 4), silent, LAYER_DEPTH[meta[a]["layer"]] + LAYER_DEPTH[meta[b]["layer"]], a, b, hit))
+    pairs.sort(key=lambda p: (-p[0], -p[1], -p[2], p[3], p[4]))
+    if not pairs or pairs[0][0] < max(single, floor) or (len(pairs) > 1 and pairs[0][0] - pairs[1][0] < PAIR_GAP):
+        return None
+    score, _, _, a, b, hit = pairs[0]
+    return dict(causes=[a, b], score=score, explained=hit, unexplained=sorted(alerting - set(predicts[a]) - set(predicts[b])),
+                explains={c: sorted(set(explains[c]) & alerting) for c in (a, b)}, best_single=round(single, 4))
+
+
+def rank_cause_pairs(graph, alerting, until_ts, window_minutes=120) -> ToolResult:
+    """Is it more than one cause? Tries every pair of candidates against the alerts and the deploys before the first one."""
+    alerting = sorted(set(alerting))
+    if not alerting:
+        raise ValueError("alerting must list at least one service")
+    require_services(graph, alerting)
+    explains, cands, meta, fetch_predicts = _walk(graph, alerting)
+    cands = sorted((c for c in cands), key=lambda c: (-len(explains[c]), c))[:MAX_PAIR_CANDIDATES]
+    predicts = {}
+    for i in range(0, len(cands), 25):
+        predicts.update(fetch_predicts(cands[i:i + 25]))
+    deploys = {}
+    for name, dep in rows(graph, """
+        UNWIND $c AS x MATCH (d:Deploy)-[:TO]->(s:Service {name: x}) WHERE d.ts >= $since AND d.ts <= $until
+        RETURN s.name, d.id ORDER BY d.ts""", {"c": cands, "since": until_ts - window_minutes * 60, "until": until_ts}):
+        deploys[name] = dep                                       # the last deploy before the first alert
+    pair = best_pair(alerting, {c: explains[c] for c in cands}, predicts, meta, set(deploys))
+    if pair:
+        pair["deploys"] = {c: deploys.get(c) for c in pair["causes"]}
+    cites = [cite("Service", a) for a in alerting]
+    for c in (pair or {}).get("causes", []):
+        cites.append(cite("Service", c))
+        if deploys.get(c):
+            cites.append(cite("Deploy", deploys[c]))
+    return ToolResult(dict(alerting=alerting, n_candidates=len(cands), pair=pair), cites,
+                      {"tool": "rank_cause_pairs", "params": {"alerting": alerting, "until_ts": until_ts, "window_minutes": window_minutes}})

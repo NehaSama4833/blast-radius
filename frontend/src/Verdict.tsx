@@ -11,11 +11,12 @@ export default function Verdict({ r, sandbox, onFocus, onResolved, learned }: { 
     try { await fn(); setNote(ok); } catch (e) { setNote(String((e as Error).message)); } finally { setBusy(false); }
   };
   const undetermined = !r.root_cause || r.root_cause === "undetermined";
+  const two = r.root_causes?.length === 2 ? r.root_causes : null;
   return (
-    <div className={`verdict conf-${undetermined ? "none" : r.confidence}`}>
+    <div className={`verdict conf-${undetermined && !two ? "none" : r.confidence}`}>
       <div className="v-h">
-        <h3>{undetermined ? "Undetermined" : <>Root cause: <a onClick={() => onFocus(r.root_cause!)}>{r.root_cause}</a></>}</h3>
-        <span className="badge">{undetermined ? "no confident answer" : `${r.confidence} confidence`}</span>
+        <h3>{two ? <>Two causes: {two.map((s, i) => <span key={s}>{i > 0 && " and "}<a onClick={() => onFocus(s)}>{s}</a></span>)}</> : undetermined ? "Undetermined" : <>Root cause: <a onClick={() => onFocus(r.root_cause!)}>{r.root_cause}</a></>}</h3>
+        <span className="badge">{undetermined && !two ? "no confident answer" : `${r.confidence} confidence`}</span>
       </div>
       {!undetermined && !r.alerting.includes(r.root_cause!) && (
         <div className="silent">The culprit never raised an alert of its own. None of the {r.alerting.length} alerting services was the cause.</div>
@@ -45,7 +46,7 @@ export default function Verdict({ r, sandbox, onFocus, onResolved, learned }: { 
       )}
       <p className="meta">{r.claims.verified} claims checked against the graph, {r.claims.rejected} rejected · {r.duration_s}s</p>
       <div className="btns">
-        <button disabled={busy || undetermined} onClick={() => act(() => postToDiscord(sandbox, r.investigation), "Posted the drafted message to the channel.")}>Approve &amp; post</button>
+        <button disabled={busy || (undetermined && !two)} onClick={() => act(() => postToDiscord(sandbox, r.investigation), "Posted the drafted message to the channel.")}>Approve &amp; post</button>
         <button disabled={busy || !a} onClick={() => act(() => resolve(sandbox, r.investigation, a.action, 10).then(x => { onResolved?.(String((x as { incident_id?: string }).incident_id ?? "")); return x; }), "Saved to memory as a new incident and lesson. Break the same thing again to watch the agents remember it.")}>Mark resolved</button>
       </div>
       {note && <p className="note">{note}</p>}

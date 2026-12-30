@@ -19,7 +19,7 @@ from backend.tools.verify import verify_mitigation
 AGENTS = ("Lead", "Impact", "Changes", "History", "People")
 
 AGENT_TOOLS = {
-    "Lead": {"rank_root_causes", "verify_mitigation"},
+    "Lead": {"rank_root_causes", "rank_cause_pairs", "verify_mitigation"},
     "Impact": {"blast_radius", "critical_services", "dependencies"},
     "Changes": {"recent_changes", "change_details"},
     "History": {"similar_incidents", "lessons_for"},
@@ -118,8 +118,10 @@ class Session:
         self._check_cites(agent, cites)
         self.proposed.append(dict(action=action, service=service, deploy_id=deploy_id, rationale=rationale, cites=sorted(set(cites))))
 
-    def record_decision(self, root_cause, confidence, reasons, cites, blames_deploy=None):
-        """Lead's verdict. root_cause=None means 'cannot tell' (abstain); `reasons` must be non-empty either way."""
+    def record_decision(self, root_cause, confidence, reasons, cites, blames_deploy=None, root_causes=None):
+        """Lead's verdict. root_cause=None means 'cannot tell' (abstain), unless root_causes names two services that broke
+        at once; `reasons` must be non-empty either way."""
+        root_causes = list(root_causes or ([root_cause] if root_cause else []))
         if confidence not in CONFIDENCE:
             raise BoardError(f"confidence must be one of {CONFIDENCE}")
         if not reasons:
@@ -130,20 +132,20 @@ class Session:
         # a re-decision (Ripple) keeps the old verdict for the audit trail but moves it off the live CONCLUDED edge
         self.graph.query("MATCH (i:Investigation {id:$i})-[r:CONCLUDED]->(d:Decision) CREATE (i)-[:PREVIOUSLY_CONCLUDED]->(d) DELETE r", {"i": self.inv_id})
         self.graph.query("""MATCH (i:Investigation {id:$i})
-                            CREATE (d:Decision {root_cause:$rc, confidence:$c, reasons:$r, actions:$a, receipt:$rec}),
+                            CREATE (d:Decision {root_cause:$rc, root_causes:$rcs, confidence:$c, reasons:$r, actions:$a, receipt:$rec}),
                                    (i)-[:CONCLUDED]->(d)""",
-                         dict(i=self.inv_id, rc=root_cause or "undetermined", c=confidence, r=json.dumps(reasons),
+                         dict(i=self.inv_id, rc=root_cause or "undetermined", rcs=root_causes, c=confidence, r=json.dumps(reasons),
                               a=json.dumps(self.proposed), rec=self._receipt("Lead", cites)))
-        if root_cause:
+        for service in root_causes:
             self.graph.query("MATCH (:Investigation {id:$i})-[:CONCLUDED]->(d:Decision), (s:Service {name:$s}) CREATE (d)-[:BLAMES]->(s)",
-                             {"i": self.inv_id, "s": root_cause})
+                             {"i": self.inv_id, "s": service})
         if blames_deploy:
             self.graph.query("MATCH (:Investigation {id:$i})-[:CONCLUDED]->(d:Decision), (x:Deploy {id:$x}) CREATE (d)-[:BLAMES]->(x)",
                              {"i": self.inv_id, "x": blames_deploy})
         if root_cause:
             self.graph.query("""MATCH (:Investigation {id:$i})-[:CONSIDERS]->(h:Hypothesis)-[:ABOUT]->(s:Service)
                                 SET h.status = CASE WHEN s.name = $rc THEN 'accepted' ELSE 'rejected' END""", {"i": self.inv_id, "rc": root_cause})
-        return dict(root_cause=root_cause or "undetermined", confidence=confidence, reasons=reasons)
+        return dict(root_cause=root_cause or "undetermined", root_causes=root_causes, confidence=confidence, reasons=reasons)
 
     def supersede_findings(self, finding_ids):
         """Retire findings that a late alert made out of date. They stay in the graph (audit trail) but leave the live board."""

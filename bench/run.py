@@ -88,12 +88,12 @@ CONDITIONS = {"graph-rules": run_graph_rules, "graph-coverage-only": run_graph_c
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["dev", "test", "extended"], default="dev")
+    ap.add_argument("--split", choices=["dev", "test", "extended", "double"], default="dev")
     ap.add_argument("--condition", choices=sorted(CONDITIONS), default="graph-rules")
     ap.add_argument("--final", action="store_true", help="required to touch the held-out test split")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    if a.split in ("test", "extended") and not a.final:
+    if a.split in ("test", "extended", "double") and not a.final:
         sys.exit(f"refusing to run the held-out {a.split} split without --final (it must not be used for tuning)")
     scored = []
     for spec in load_specs(a.split):
@@ -105,7 +105,7 @@ def main(argv=None):
     path.write_text(json.dumps(report, indent=1))
     s = report["summary"]["all"]
     print(f"{a.condition} on {a.split}: n={s['n']} top1={s['top1']} top3={s['top3']} deploy={s['deploy_found']} "
-          f"wrong_abstentions={s['wrong_abstentions']} correct_abstentions={s['correct_abstentions']} invalid_citations={s['invalid_citations']}")
+          f"both_causes_found={s['both_found']} wrong_abstentions={s['wrong_abstentions']} correct_abstentions={s['correct_abstentions']} invalid_citations={s['invalid_citations']}")
     return report
 
 

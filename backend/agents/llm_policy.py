@@ -163,6 +163,9 @@ class LLMPolicy:
         rule = self.fallback.decide(s, hyps, board, ctx, lambda *a, **k: None)     # also fills h['support_kinds']; used as the safety net
         rk = ctx["ranking"]
         top = rk["candidates"][0]
+        if rule.get("root_causes"):
+            emit("Lead", "two services explain the storm together, better than any single one (not up to the model)")
+            return rule
         if rk["likely_multiple_causes"] or rk["weak_fit"] or len(top["unexplained"]) >= 2:
             emit("Lead", "ranking says more than one cause is likely: abstaining (not up to the model)")
             return rule                                                             # structural abstention is a hard rule

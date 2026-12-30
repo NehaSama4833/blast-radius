@@ -29,6 +29,8 @@ from backend.agents.ask import ask
 from backend.agents.postmortem import postmortem
 from backend.agents.llm import client_from_env
 from backend.world.compose_import import compose_to_world
+from backend.world.scenarios import wide_pairs
+from backend.world.trace_import import traces_to_world
 
 REPLAY_FILE = Path(__file__).with_name("replay.json")
 WORLDS = tuple(CONFIGS)
@@ -109,6 +111,7 @@ class Chaos(BaseModel):
     service: str | None = None
     change_kind: str | None = None
     surprise: bool = False
+    two: bool = False            # break two services at once
     again: bool = False          # repeat the last break in this sandbox (shows memory: the second time is faster)
 
 
@@ -127,7 +130,7 @@ class Ask(BaseModel):
 
 
 class Import(BaseModel):
-    compose: str = Field(min_length=10, max_length=20000)
+    compose: str = Field(min_length=10, max_length=200000)
 
 
 class GuessBody(BaseModel):
@@ -219,9 +222,14 @@ def chaos(body: Chaos, req: Request):
     rng = random.Random()
     if body.again:
         last = LAST.get(body.sandbox)
-        if not last:
+        if not last or last.get("two"):
             raise HTTPException(400, "nothing to repeat yet")
         service, kind, noise = last["service"], last["kind"], {}
+    elif body.two:
+        pairs = wide_pairs(world)
+        if not pairs:
+            raise HTTPException(400, "this system is too small for two separate storms")
+        service, kind, noise = rng.choice(pairs), rng.choice(CHANGE_KINDS), {}
     elif body.surprise:
         svcs = topo.svc_map(world)
         cands = [n for n, s in svcs.items() if not s["monitored"] and sum(1 for d in topo.sync_dependents(world, n) if svcs[d]["monitored"]) >= 4]
@@ -239,9 +247,14 @@ def chaos(body: Chaos, req: Request):
         service, kind, noise = body.service, body.change_kind, {}
     g.query("MATCH (a:Alert) WHERE a.resolved IS NULL SET a.resolved = true")    # a new break replaces the previous storm
     existing = g.query("MATCH (d:Deploy) RETURN count(d)").result_set[0][0]
-    o = failure.break_service(world, service, kind, noise, rng, _id_offset=existing - len(world["deploys"]))
+    offset = existing - len(world["deploys"])
+    if body.two:
+        age = rng.randint(4, 12) * 60
+        o = failure.merge(world, [failure.break_service(world, s, kind, noise, rng, _id_offset=offset + i, _first_alert_age=age + 60 * i) for i, s in enumerate(service)])
+    else:
+        o = failure.break_service(world, service, kind, noise, rng, _id_offset=offset)
     failure.apply_outcome(g, o, int(time.time()))
-    LAST[body.sandbox] = dict(service=service, kind=kind, result=None, guess=None, started=False)
+    LAST[body.sandbox] = dict(service=service, kind=kind, result=None, guess=None, started=False, two=body.two)
     # the response never reveals the culprit: that is the point of the game
     return dict(alerting=o.alerting, n_alerts=len(o.alerts))
 
@@ -334,6 +347,8 @@ def guess(body: GuessBody, req: Request):
     last = LAST.get(body.sandbox)
     if not last or last.get("result") is not None:
         raise HTTPException(400, "break something first")
+    if last.get("two"):
+        raise HTTPException(400, "two things broke this time, so there is no guessing round")
     if last.get("started"):
         raise HTTPException(409, "too late: the agents are already investigating")
     if not g.query("MATCH (s:Service {name:$n}) RETURN count(s)", {"n": body.service}).result_set[0][0]:
@@ -448,12 +463,16 @@ def make_ask_client():
 
 @app.post("/api/import")
 def import_compose(body: Import, req: Request):
-    """Bring your own system: a docker-compose.yml becomes a private sandbox graph you can break and investigate."""
+    """Bring your own system: a docker-compose.yml or OpenTelemetry/Jaeger traces (JSON) become a private sandbox graph you can break and investigate."""
     _guard(req)
     try:
-        world, notes = compose_to_world(body.compose, name="imported")
+        traces = body.compose.lstrip().startswith("{")
+        if not traces and len(body.compose) > 20000:
+            raise ValueError("a compose file can have at most 20,000 characters")
+        read = traces_to_world if traces else compose_to_world
+        world, notes = read(body.compose, name="imported")
     except Exception as e:
-        raise HTTPException(400, f"could not read that compose file: {str(e)[:200]}")
+        raise HTTPException(400, f"could not read that file: {str(e)[:200]}")
     if len(world["services"]) > 80:
         raise HTTPException(400, "too many services (max 80)")
     try:

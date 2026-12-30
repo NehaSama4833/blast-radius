@@ -7,7 +7,7 @@ export type Finding = { id: string; agent: string; kind: string; text: string; e
 export type BoardRow = { hypothesis_id: string; rank: number; service: string; structural_score: number; findings: Finding[] };
 export type Verification = { action: string; service: string; cleared: string[]; remaining: string[]; all_clear: boolean; summary: string };
 export type Result = {
-  investigation: string; root_cause: string | null; confidence: string; reasons: string[];
+  investigation: string; root_cause: string | null; root_causes?: string[]; confidence: string; reasons: string[];
   claims: { verified: number; rejected: number }; board: BoardRow[]; verification: Verification | null;
   message: string; duration_s: number; alerting: string[]; blames_deploy: string | null;
   actions: { action: string; service: string; deploy_id?: string; rationale: string }[];

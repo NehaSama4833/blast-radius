@@ -106,6 +106,30 @@ def generate_extended():
     return out
 
 
+def wide_pairs(world):
+    """Any two services whose storms are not nested: each one takes down 2+ monitored services the other does not."""
+    names = sorted(topo.svc_map(world))
+    storm = {n: set(failure.alerting_for(world, [n])) for n in names}
+    return [[a, b] for i, a in enumerate(names) for b in names[i + 1:] if len(storm[a] - storm[b]) >= 2 and len(storm[b] - storm[a]) >= 2]
+
+
+def generate_double():
+    """Split "double": added Dec 30, for naming BOTH causes. 60 storms with two causes and 60 with one, new seed, frozen before the
+    first run. The method was tuned on other seeds of the same failure model (see docs/BENCHMARK.md)."""
+    rng = random.Random(20270103)
+    out = []
+    for k in range(120):
+        two = k < 60
+        wname = rng.choice([w for w in PLAN_EXT if wide_pairs(get_world(w))] if two else list(PLAN_EXT))
+        w = get_world(wname)
+        tier = "ambiguous" if two else rng.choice(["easy", "medium", "hard"])
+        roots = rng.choice(wide_pairs(w)) if two else [rng.choice(_roots_ext(w, tier))]
+        noise = HARD_NOISE if tier in ("hard", "ambiguous") else dict(flaky=False, missing=False, distractors=0)
+        out.append(dict(id=f"dbl-{k + 1}", split="double", tier=tier, world=wname, roots=roots,
+                        change_kind=rng.choice(failure.CHANGE_KINDS), noise=noise, seed=rng.randint(1, 10**6)))
+    return out
+
+
 def materialize(spec):
     """Re-run the failure model for a spec. Returns (world, Outcome)."""
     world = get_world(spec["world"])
@@ -125,6 +149,7 @@ def write_specs():
     SCENARIO_DIR.mkdir(parents=True, exist_ok=True)
     specs = generate_specs()
     specs["extended"] = generate_extended()
+    specs["double"] = generate_double()
     for split, items in specs.items():
         (SCENARIO_DIR / f"{split}.json").write_text(json.dumps(items, indent=2, sort_keys=True) + "\n")
     return specs

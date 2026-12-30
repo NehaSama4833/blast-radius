@@ -1,6 +1,6 @@
 """One registry of read tools: name -> function + JSON schema. Agents and the MCP server will both use this."""
 from backend.tools import read
-from backend.tools.ranking import rank_root_causes
+from backend.tools.ranking import rank_cause_pairs, rank_root_causes
 
 _S = {"type": "string"}
 _SL = {"type": "array", "items": _S, "minItems": 1}
@@ -8,6 +8,8 @@ _SL = {"type": "array", "items": _S, "minItems": 1}
 TOOLS = {
     "rank_root_causes": dict(fn=rank_root_causes, description="Rank which service best explains an alert storm (coverage x precision F1 over sync dependency paths).",
         schema=dict(type="object", properties=dict(alerting=_SL, top_k={"type": "integer", "default": 5}), required=["alerting"])),
+    "rank_cause_pairs": dict(fn=rank_cause_pairs, description="Did two things break at once? Which two services explain the alerts together, or none if one cause is as good.",
+        schema=dict(type="object", properties=dict(alerting=_SL, until_ts={"type": "integer"}, window_minutes={"type": "integer", "default": 120}), required=["alerting", "until_ts"])),
     "blast_radius": dict(fn=read.blast_radius, description="What breaks if a service fails: failing now (sync) vs at risk (async), features, customers, ARR.",
         schema=dict(type="object", properties=dict(service=_S), required=["service"])),
     "dependencies": dict(fn=read.dependencies, description="What a service relies on, with hop counts.",

@@ -8,17 +8,21 @@ def score_one(spec, truth, result):
     roots = set(truth["root_causes"])
     multi = bool(truth.get("multiple_causes"))
     rc = result["root_cause"]
-    abstained = rc in (None, "undetermined")
+    pair = result.get("root_causes") if len(result.get("root_causes") or []) == 2 else None      # two causes named at once
+    abstained = rc in (None, "undetermined") and not pair
+    if pair:
+        rc = " + ".join(pair)
     top3 = {h["service"] for h in result.get("hypotheses", [])[:3]}
     return dict(
         id=spec["id"], tier=spec["tier"], world=spec["world"], expected=sorted(roots), answered=rc, confidence=result["confidence"],
         top1=(not abstained and rc in roots) if not multi else False,
         top3=bool(roots & top3) if not multi else bool(roots <= top3),
         deploy_found=(result.get("blames_deploy") in truth["deploy_ids"]) if not multi else False,
+        both_found=bool(multi and pair and set(pair) == roots),
         abstained=abstained,
         correct_abstention=(abstained and multi),
         wrong_abstention=(abstained and not multi),
-        confident_and_wrong=(not abstained and not multi and rc not in roots) or (not abstained and multi),
+        confident_and_wrong=(not abstained and not multi and rc not in roots) or (not abstained and multi and set(pair or []) != roots),
         invalid_citations=result["claims"]["rejected"], claims=result["claims"]["verified"] + result["claims"]["rejected"],
         duration_s=result["duration_s"], tokens=result.get("tokens", 0),
         faith_flags=(len(result["faithfulness"]["verdict"]["flagged"]) + len(result["faithfulness"]["findings"]["flagged"]))
@@ -41,6 +45,7 @@ def aggregate(scored):
         out[g] = dict(n=len(rows), top1=_rate(single, "top1"), top3=_rate(single, "top3"), deploy_found=_rate(single, "deploy_found"),
                       wrong_abstentions=sum(r["wrong_abstention"] for r in single), n_single=len(single),
                       correct_abstentions=f"{sum(r['correct_abstention'] for r in amb)}/{len(amb)}" if amb else None,
+                      both_found=f"{sum(r['both_found'] for r in amb)}/{len(amb)}" if amb else None,
                       invalid_citations=sum(r["invalid_citations"] for r in rows), claims=sum(r["claims"] for r in rows),
                       mean_duration_s=round(sum(r["duration_s"] for r in rows) / len(rows), 2), tokens=sum(r["tokens"] for r in rows),
                       faith_flags=sum(r["faith_flags"] or 0 for r in rows) if any(r.get("faith_flags") is not None for r in rows) else None,

@@ -34,9 +34,11 @@ Built for Graph Hacks (WeMakeDevs x FalkorDB). Tracks entered:
 | **Fix simulated before approval** | `GRAPH.COPY` the graph, apply the proposed rollback/restart, re-run the failure model: "clears 13 of 14 alerts". A human presses Approve. |
 | **It remembers** | Resolving writes Incident, Resolution and Lesson nodes. Break the same thing again and the History agent cites what you fixed a minute ago. |
 | **Late alerts (Ripple)** | A new alert after the verdict retires only the findings whose receipts it touches; everything else is kept without re-running. |
-| **Knows when to say "I don't know"** | When two things broke at once it answers "undetermined" and offers both leads instead of guessing. |
+| **Two things at once** | It tests every pair of suspects. On 60 new two-cause storms it named both culprits in 40, said "I don't know" in 12 and was wrong in 8. Before, it never named both ([docs/BENCHMARK.md](docs/BENCHMARK.md)). |
+| **Tested on real failures** | 240 failures from two real microservice systems. The map alone found 77 of the 150 it had never seen; simply blaming the biggest change found 106. We publish it because it is true ([docs/REAL_FAILURES.md](docs/REAL_FAILURES.md)). |
+| **The map from real calls** | Paste OpenTelemetry or Jaeger traces and the graph is drawn from who really called whom. |
 | **Ask the graph** | Type any question ("who should I page about ledger-db right now?"). A small model answers using only read-only graph tools; citations to nodes it never read are dropped, and the receipt shows every query. |
-| **Bring your own system** | Paste a `docker-compose.yml`: services become nodes, `depends_on` becomes edges, no healthcheck means unmonitored. Break your own architecture and watch the agents work. |
+| **Bring your own system** | Paste a `docker-compose.yml` (or traces): services become nodes, `depends_on` becomes edges, no healthcheck means unmonitored. Break your own architecture and watch the agents work. |
 | **Fact-checked words** | Every service name, deploy id, incident id and number in a verdict, a finding or an Ask answer is checked against the tool results that agent actually read. The UI shows "✓ Fact-checked" or lists what could not be found. |
 | **An Auditor that only reads the graph** | A sixth agent shares nothing with the team but the graph: it reads the stored Decision, its BLAMES edges, the board's findings, the stored simulation and fact-check, runs deterministic checks (independent support, deploy before first alert, fix clears most alerts, abstentions stay low-confidence), and writes an Audit node. |
 | **Postmortem from memory** | After resolving, one click renders a postmortem (timeline, cause, evidence, hypotheses ruled out, lesson saved) purely from the investigation's nodes. No model writes it, so it cannot invent anything. |
@@ -63,7 +65,7 @@ Built for Graph Hacks (WeMakeDevs x FalkorDB). Tracks entered:
 
 Remove FalkorDB and there is no ranking, no board, no memory, no sandbox and no simulation.
 
-**Also an MCP server:** the same 11 graph tools (plus `suspect_releases` for the PyPI and npm worlds) work from Claude Desktop or any MCP client: `python -m mcp_server.server`, or `GRAPH_NAME=pypi` / `GRAPH_NAME=npm` for the real ecosystems (see [mcp_server/server.py](mcp_server/server.py)).
+**Also an MCP server:** the same 12 graph tools (plus `suspect_releases` for the PyPI and npm worlds) work from Claude Desktop or any MCP client: `python -m mcp_server.server`, or `GRAPH_NAME=pypi` / `GRAPH_NAME=npm` for the real ecosystems (see [mcp_server/server.py](mcp_server/server.py)).
 
 ## How it works (one paragraph)
 

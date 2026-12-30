@@ -34,6 +34,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [wake, setWake] = useState("");
   const [guess, setGuess] = useState<string | null>(null);
+  const [two, setTwo] = useState(false);
   const queue = useRef<Ev[]>([]);
   const [learned, setLearned] = useState<string[]>([]);
   const [resolved, setResolved] = useState(false);
@@ -90,8 +91,8 @@ export default function App() {
     return m;
   }, [events, running]);
 
-  const doChaos = async (o: { service?: string; change_kind?: string; surprise?: boolean; again?: boolean }) => {
-    setErr(""); setBusy(true); reset(); setResolved(false); setGuess(null);
+  const doChaos = async (o: { service?: string; change_kind?: string; surprise?: boolean; two?: boolean; again?: boolean }) => {
+    setErr(""); setBusy(true); reset(); setResolved(false); setGuess(null); setTwo(!!o.two);
     try { setAlerting((await chaos(sbx, o)).alerting); } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   };
   const doInvestigate = async () => {
@@ -117,7 +118,7 @@ export default function App() {
     try { await lockGuess(sbx, s); setGuess(s); setWi(null); } catch (e) { setErr((e as Error).message); }
   };
   const game = events.find(e => e.type === "game");
-  const canGuess = alerting.length > 0 && !events.length && !running && !resolved;
+  const canGuess = !two && alerting.length > 0 && !events.length && !running && !resolved;
 
   const idle = !alerting.length && !events.length;
   return (
@@ -134,7 +135,7 @@ export default function App() {
             {!world && <option value="">loading…</option>}
             {worlds.map(w => <option key={w}>{w}</option>)}
             {world === "imported" && <option value="imported">your system</option>}
-            <option value="__import">+ your docker-compose…</option>
+            <option value="__import">+ your docker-compose or traces…</option>
           </select>
         </label>
         <div className="chaos">
@@ -145,6 +146,7 @@ export default function App() {
           <select aria-label="Kind of change" value={kind} onChange={e => setKind(e.target.value)}>{kinds.map(k => <option key={k}>{k}</option>)}</select>
           <button disabled={!svc || busy || running} onClick={() => doChaos({ service: svc, change_kind: kind })}>Break it</button>
           <button disabled={busy || running || !sbx} onClick={() => doChaos({ surprise: true })}>Surprise me</button>
+          <button disabled={busy || running || !sbx} onClick={() => doChaos({ two: true })}>Break two at once</button>
         </div>
         <button className={`go ${alerting.length && !events.length ? "glow" : ""}`} disabled={busy || running || !alerting.length} onClick={doInvestigate}>
           {running ? "Investigating…" : `Investigate ${alerting.length ? `${alerting.length} alerts` : ""}`}
@@ -157,8 +159,8 @@ export default function App() {
       <main>
         <section className="left">
           <Graph data={graph} alerting={alerting} focus={proof.length ? null : focus} cleared={cleared} onPick={pick} reads={reads} proof={proof} />
-          {alerting.length > 0 && !events.length && <div className="storm">{alerting.length} services are alerting. The real cause may not be one of them.
-            {" "}{guess ? <b>🎯 Your guess: {guess}. Now press Investigate.</b> : <span>🎯 Beat the agents: click the service you think broke and lock in your guess.</span>}</div>}
+          {alerting.length > 0 && !events.length && <div className="storm">{alerting.length} services are alerting. {two ? "Two separate things broke, and neither has to be one of them." : "The real cause may not be one of them."}
+            {" "}{two ? null : guess ? <b>🎯 Your guess: {guess}. Now press Investigate.</b> : <span>🎯 Beat the agents: click the service you think broke and lock in your guess.</span>}</div>}
           <div className="legend"><i className="d red" /> alerting <i className="d green" /> cleared by simulated fix <i className="d amber" /> suspect + what it takes down <i className="d hollow" /> unmonitored · dashed edge = async · colored rings = agent reading that node</div>
         </section>
         <section className="right">

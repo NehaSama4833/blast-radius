@@ -87,3 +87,9 @@ def test_extended_split_frozen_and_valid():
     for s in ext:
         w, o = materialize(s)
         assert o.alerts and set(o.truth["root_causes"]) == set(s["roots"])
+
+
+def test_double_split_frozen_and_valid():
+    from backend.world.scenarios import generate_double
+    dbl = load_specs("double")
+    assert dbl == generate_double() and [len(s["roots"]) for s in dbl] == [2] * 60 + [1] * 60

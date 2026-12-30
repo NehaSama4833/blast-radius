@@ -32,7 +32,7 @@ export const getScoreboard = () => fetch("/api/scoreboard").then(j<{ rounds: num
 export const getWorlds = () => slow("/api/worlds").then(j<{ worlds: { name: string; services: number }[]; actions: string[]; change_kinds: string[] }>);
 export const newSandbox = (world: string) => slow("/api/sandbox", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ world }) }).then(j<{ sandbox: string; world: string }>);
 export const getGraph = (s: string) => slow(`/api/graph/${s}`).then(j<GraphData>);
-export const chaos = (sandbox: string, o: { service?: string; change_kind?: string; surprise?: boolean; again?: boolean }) =>
+export const chaos = (sandbox: string, o: { service?: string; change_kind?: string; surprise?: boolean; two?: boolean; again?: boolean }) =>
   post("/api/chaos", { sandbox, ...o }).then(j<{ alerting: string[]; n_alerts: number }>);
 export const resolve = (sandbox: string, investigation: string, action: string, ttr_min: number) =>
   post("/api/resolve", { sandbox, investigation, action, ttr_min }).then(j<Record<string, unknown>>);

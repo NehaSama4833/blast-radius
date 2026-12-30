@@ -12,10 +12,10 @@ from backend.tools.base import rows
 
 def audit(graph, inv_id):
     d = rows(graph, """MATCH (:Investigation {id:$i})-[:CONCLUDED]->(d:Decision)
-                       RETURN d.root_cause, d.confidence, d.verification, d.faith, id(d)""", {"i": inv_id})
+                       RETURN d.root_cause, d.confidence, d.verification, d.faith, id(d), d.root_causes""", {"i": inv_id})
     if not d:
         raise ValueError("no decision to audit")
-    root, conf, ver, faith, did = d[0]
+    root, conf, ver, faith, did, causes = d[0]
     ver = json.loads(ver) if ver else None
     faith = json.loads(faith) if faith else None
     checks = []
@@ -23,7 +23,15 @@ def audit(graph, inv_id):
     def check(name, ok, detail):
         checks.append(dict(check=name, ok=bool(ok), detail=detail))
 
-    if root == "undetermined":
+    if len(causes or []) == 2:
+        blamed = [r[0] for r in rows(graph, "MATCH (:Investigation {id:$i})-[:CONCLUDED]->(:Decision)-[:BLAMES]->(s:Service) RETURN s.name", {"i": inv_id})]
+        check("verdict is linked to both blamed services in the graph", sorted(blamed) == sorted(causes), f"BLAMES -> {', '.join(sorted(blamed)) or 'nothing'}")
+        check("two causes are never high confidence", conf != "high", f"confidence is {conf}")
+        reach = [set(r[0] for r in rows(graph, """MATCH (:Investigation {id:$i})-[:TRIGGERED_BY]->(:Alert)-[:ON]->(a:Service)-[:DEPENDS_ON*0..6 {kind:'sync'}]->(:Service {name:$s})
+                                                  RETURN DISTINCT a.name""", {"i": inv_id, "s": c})) for c in causes]
+        check("each cause explains alerts the other does not", reach[0] - reach[1] and reach[1] - reach[0],
+              f"{causes[0]}: {len(reach[0] - reach[1])}, {causes[1]}: {len(reach[1] - reach[0])}")
+    elif root == "undetermined":
         check("abstention is not overconfident", conf == "low", f"confidence is {conf}")
         n_hyp = rows(graph, "MATCH (:Investigation {id:$i})-[:CONSIDERS]->(h:Hypothesis) RETURN count(h)", {"i": inv_id})[0][0]
         check("alternatives were considered", n_hyp >= 2, f"{n_hyp} hypotheses on the board")

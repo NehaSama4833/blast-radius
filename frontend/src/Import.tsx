@@ -38,8 +38,8 @@ export default function Import({ onDone, onClose }: { onDone: (d: ImportData) =>
     <div className="modal" role="dialog" aria-label="Bring your own system">
       <div className="modal-box">
         <h3>Bring your own system</h3>
-        <p className="hint">Paste a <code>docker-compose.yml</code>. Services become graph nodes, <code>depends_on</code> becomes edges, and anything without a healthcheck is treated as unmonitored. Then break it and let the agents investigate your architecture.</p>
-        <textarea aria-label="docker-compose.yml" value={text} onChange={e => setText(e.target.value)} spellCheck={false} maxLength={20000} />
+        <p className="hint">Paste a <code>docker-compose.yml</code>. Services become graph nodes, <code>depends_on</code> becomes edges, and anything without a healthcheck is treated as unmonitored. Or paste traces (OpenTelemetry or Jaeger JSON) and the map is drawn from real calls. Then break it and let the agents investigate your architecture.</p>
+        <textarea aria-label="docker-compose.yml or traces" value={text} onChange={e => setText(e.target.value)} spellCheck={false} maxLength={200000} />
         {err && <div className="err">{err}</div>}
         <div className="btns"><button className="go" onClick={go} disabled={busy}>{busy ? "Building graph…" : "Build my graph"}</button><button onClick={onClose}>Cancel</button></div>
       </div>

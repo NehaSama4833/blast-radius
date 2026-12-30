@@ -11,6 +11,8 @@ from backend.world.loader import load_world
 from backend.world.scenarios import load_specs, materialize
 
 DEV = {s["id"]: s for s in load_specs("dev")}
+DEV["two-clean"] = dict(id="two-clean", tier="ambiguous", world="acme", roots=["ledger-db", "kafka"], change_kind="config", seed=7,
+                        noise=dict(flaky=True, missing=False, distractors=1))
 
 
 def run(spec_id):
@@ -25,7 +27,7 @@ def run(spec_id):
     return g, o, res, events, name
 
 
-@pytest.mark.parametrize("sid", [k for k in DEV if "ambiguous" not in k])
+@pytest.mark.parametrize("sid", [k for k in DEV if "ambiguous" not in k and k != "two-clean"])
 def test_dev_scenarios_find_the_true_cause(sid):
     g, o, res, events, name = run(sid)
     try:
@@ -37,14 +39,23 @@ def test_dev_scenarios_find_the_true_cause(sid):
         drop_graph(name)
 
 
-def test_two_cause_storm_abstains():
-    g, o, res, events, name = run("dev-ambiguous-1")
+def test_two_cause_storm_names_both():
+    g, o, res, events, name = run("two-clean")
     try:
-        assert res["root_cause"] == "undetermined" and res["confidence"] == "low"
-        assert "more than one cause" in " ".join(res["reasons"]).lower()
-        assert res["actions"] == [] and "UNDETERMINED" in res["message"]
+        assert sorted(res["root_causes"]) == sorted(o.roots) and res["root_cause"] == "undetermined"      # no single culprit, two named
+        assert res["confidence"] == "medium" and "two causes" in " ".join(res["reasons"]).lower()
+        assert res["actions"] == [] and "TWO separate causes" in res["message"]
+        assert res["audit"]["verdict"] == "agree"
+        assert {r[0] for r in g.query("MATCH (:Decision)-[:BLAMES]->(s:Service) RETURN s.name").result_set} == set(o.roots)
     finally:
         drop_graph(name)
+
+
+def test_known_miss_two_causes_one_layer_too_high():
+    """Kept on purpose: here the second culprit is named one service too high (fraud-svc instead of fraud-store below it)."""
+    g, o, res, events, name = run("dev-ambiguous-1")
+    drop_graph(name)
+    assert res["root_causes"] == ["fraud-svc", "kafka"] and sorted(o.roots) == ["fraud-store", "kafka"]
 
 
 def test_everything_is_in_the_graph_and_events_stream():

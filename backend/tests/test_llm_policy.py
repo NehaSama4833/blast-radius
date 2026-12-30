@@ -108,11 +108,11 @@ def test_bad_lead_json_falls_back_to_rules():
     assert res["root_cause"] == o.roots[0] and any("Lead" in n for n in pol.notes)
 
 
-def test_structural_abstention_cannot_be_overridden_by_the_model():
+def test_two_causes_cannot_be_overridden_by_the_model():
     g, o = setup("dev-ambiguous-1")
     fake = FakeModel(lead=lambda t: dict(root_cause=pick_top(t), confidence="high", reasons=["confident!"]))
     res = run_investigation(g, o.alerting, now=NOW, policy=LLMPolicy(client=fake, lead_model="L", agent_model="A"))
-    assert res["root_cause"] in (None, "undetermined") and res["confidence"] == "low"
+    assert len(res["root_causes"]) == 2 and res["root_cause"] == "undetermined" and res["confidence"] == "medium"
 
 
 def test_model_naming_a_service_off_the_board_is_ignored():

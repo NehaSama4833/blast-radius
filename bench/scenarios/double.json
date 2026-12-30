@@ -1,0 +1,1982 @@
+[
+  {
+    "change_kind": "infra",
+    "id": "dbl-1",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "id-svc"
+    ],
+    "seed": 272372,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-2",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "ledger-svc",
+      "pricing-svc"
+    ],
+    "seed": 931592,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-3",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "kyc-svc",
+      "settlement-svc"
+    ],
+    "seed": 273335,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-4",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "accounts-db",
+      "fraud-store"
+    ],
+    "seed": 905594,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-5",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "dispatch-svc",
+      "event-bus"
+    ],
+    "seed": 386927,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-6",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "geo-svc",
+      "ops-db"
+    ],
+    "seed": 353390,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-7",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "rates-db"
+    ],
+    "seed": 249389,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-8",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "routing-api"
+    ],
+    "seed": 877158,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-9",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "geo-cache",
+      "ops-db"
+    ],
+    "seed": 524440,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-10",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "payouts-api",
+      "search-index"
+    ],
+    "seed": 76177,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-11",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "refunds-api",
+      "settlement-svc"
+    ],
+    "seed": 537024,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-12",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "ops-db"
+    ],
+    "seed": 834536,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-13",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "ops-db",
+      "telemetry-store"
+    ],
+    "seed": 431949,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-14",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "search-api",
+      "settlement-svc"
+    ],
+    "seed": 575014,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-15",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "kyc-svc",
+      "ledger-svc"
+    ],
+    "seed": 340392,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-16",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "auth-svc",
+      "ledger-db"
+    ],
+    "seed": 4447,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-17",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "fx-rates",
+      "risk-engine"
+    ],
+    "seed": 598459,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-18",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "routing-api"
+    ],
+    "seed": 702152,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-19",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "routing-api"
+    ],
+    "seed": 608453,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-20",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "rates-db"
+    ],
+    "seed": 278168,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-21",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "dispatch-svc",
+      "event-bus"
+    ],
+    "seed": 934245,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-22",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "fx-rates",
+      "ledger-svc"
+    ],
+    "seed": 248946,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-23",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "audit-db",
+      "auth-svc"
+    ],
+    "seed": 843965,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-24",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "geo-svc",
+      "ops-db"
+    ],
+    "seed": 236837,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-25",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "id-svc"
+    ],
+    "seed": 993922,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-26",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "ledger-svc",
+      "risk-engine"
+    ],
+    "seed": 219113,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-27",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "id-svc"
+    ],
+    "seed": 165053,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-28",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "eta-svc",
+      "ops-db"
+    ],
+    "seed": 312366,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-29",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "accounts-api",
+      "audit-db"
+    ],
+    "seed": 147885,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-30",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "audit-db",
+      "pricing-svc"
+    ],
+    "seed": 462204,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-31",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "rates-db"
+    ],
+    "seed": 617791,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-32",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "pricing-svc",
+      "risk-engine"
+    ],
+    "seed": 251842,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-33",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "orders-api",
+      "risk-engine"
+    ],
+    "seed": 34146,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-34",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "refunds-api",
+      "settlement-svc"
+    ],
+    "seed": 77522,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-35",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "orders-api",
+      "search-index"
+    ],
+    "seed": 645752,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-36",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "notifications-api",
+      "search-index"
+    ],
+    "seed": 258838,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-37",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "accounts-db",
+      "orders-db"
+    ],
+    "seed": 293879,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-38",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "kyc-svc",
+      "payouts-api"
+    ],
+    "seed": 4161,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-39",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "rates-db"
+    ],
+    "seed": 747904,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-40",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "ledger-svc",
+      "redis-cache"
+    ],
+    "seed": 833772,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-41",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "kyc-svc",
+      "orders-db"
+    ],
+    "seed": 426721,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-42",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "kyc-svc",
+      "payouts-api"
+    ],
+    "seed": 259302,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-43",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "notifications-api",
+      "search-api"
+    ],
+    "seed": 927,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-44",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "ops-db",
+      "telemetry-store"
+    ],
+    "seed": 985574,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-45",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "ops-db"
+    ],
+    "seed": 619343,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-46",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "fraud-svc",
+      "search-index"
+    ],
+    "seed": 369582,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-47",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "routing-api"
+    ],
+    "seed": 53121,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-48",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "geo-svc",
+      "ops-db"
+    ],
+    "seed": 901258,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-49",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "accounts-db",
+      "risk-engine"
+    ],
+    "seed": 130850,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-50",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "dispatch-svc",
+      "event-bus"
+    ],
+    "seed": 544659,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-51",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "geo-svc",
+      "ops-db"
+    ],
+    "seed": 749305,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-52",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "eta-svc",
+      "ops-db"
+    ],
+    "seed": 295918,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-53",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "routing-api"
+    ],
+    "seed": 107597,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-54",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "routing-api"
+    ],
+    "seed": 417819,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-55",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "accounts-api",
+      "search-index"
+    ],
+    "seed": 441946,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-56",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "orders-db",
+      "pricing-svc"
+    ],
+    "seed": 34109,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-57",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "routing-api"
+    ],
+    "seed": 477642,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-58",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "rates-db"
+    ],
+    "seed": 703715,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-59",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "event-bus",
+      "shipments-api"
+    ],
+    "seed": 315884,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-60",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "fraud-store",
+      "ledger-db"
+    ],
+    "seed": 652210,
+    "split": "double",
+    "tier": "ambiguous",
+    "world": "acme"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-61",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "telemetry-store"
+    ],
+    "seed": 217311,
+    "split": "double",
+    "tier": "medium",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-62",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "telemetry-store"
+    ],
+    "seed": 261941,
+    "split": "double",
+    "tier": "hard",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-63",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "partner-api"
+    ],
+    "seed": 19718,
+    "split": "double",
+    "tier": "easy",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-64",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "telemetry-store"
+    ],
+    "seed": 818342,
+    "split": "double",
+    "tier": "medium",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-65",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "redis-cache"
+    ],
+    "seed": 114632,
+    "split": "double",
+    "tier": "hard",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-66",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "audit-svc"
+    ],
+    "seed": 655450,
+    "split": "double",
+    "tier": "easy",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-67",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "notif-worker"
+    ],
+    "seed": 439694,
+    "split": "double",
+    "tier": "easy",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-68",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "fraud-store"
+    ],
+    "seed": 604186,
+    "split": "double",
+    "tier": "hard",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-69",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "redis-cart"
+    ],
+    "seed": 308046,
+    "split": "double",
+    "tier": "hard",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-70",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "redis-cart"
+    ],
+    "seed": 103879,
+    "split": "double",
+    "tier": "medium",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-71",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "currencyservice"
+    ],
+    "seed": 591424,
+    "split": "double",
+    "tier": "hard",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-72",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "geo-cache"
+    ],
+    "seed": 679913,
+    "split": "double",
+    "tier": "hard",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-73",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "telemetry-store"
+    ],
+    "seed": 875082,
+    "split": "double",
+    "tier": "hard",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-74",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "driver-bff"
+    ],
+    "seed": 831098,
+    "split": "double",
+    "tier": "easy",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-75",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "notif-worker"
+    ],
+    "seed": 306464,
+    "split": "double",
+    "tier": "easy",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-76",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "redis-cart"
+    ],
+    "seed": 557413,
+    "split": "double",
+    "tier": "medium",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-77",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "redis-cart"
+    ],
+    "seed": 366049,
+    "split": "double",
+    "tier": "hard",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-78",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "redis-cart"
+    ],
+    "seed": 444525,
+    "split": "double",
+    "tier": "medium",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-79",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "customer-portal"
+    ],
+    "seed": 13492,
+    "split": "double",
+    "tier": "easy",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-80",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "ledger-db"
+    ],
+    "seed": 567911,
+    "split": "double",
+    "tier": "hard",
+    "world": "acme"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-81",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "geo-cache"
+    ],
+    "seed": 168417,
+    "split": "double",
+    "tier": "hard",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-82",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "reporting-svc"
+    ],
+    "seed": 497887,
+    "split": "double",
+    "tier": "easy",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-83",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "fraud-store"
+    ],
+    "seed": 859856,
+    "split": "double",
+    "tier": "medium",
+    "world": "acme"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-84",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "partner-api"
+    ],
+    "seed": 146123,
+    "split": "double",
+    "tier": "easy",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-85",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "ledger-db"
+    ],
+    "seed": 354404,
+    "split": "double",
+    "tier": "hard",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-86",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "driver-bff"
+    ],
+    "seed": 161351,
+    "split": "double",
+    "tier": "easy",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-87",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "redis-cart"
+    ],
+    "seed": 16519,
+    "split": "double",
+    "tier": "medium",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-88",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "redis-cart"
+    ],
+    "seed": 209875,
+    "split": "double",
+    "tier": "medium",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-89",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "frontend"
+    ],
+    "seed": 244315,
+    "split": "double",
+    "tier": "easy",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-90",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "redis-cache"
+    ],
+    "seed": 289848,
+    "split": "double",
+    "tier": "medium",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-91",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "ledger-db"
+    ],
+    "seed": 767592,
+    "split": "double",
+    "tier": "hard",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-92",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "customer-portal"
+    ],
+    "seed": 291721,
+    "split": "double",
+    "tier": "easy",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-93",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "geo-cache"
+    ],
+    "seed": 302019,
+    "split": "double",
+    "tier": "hard",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-94",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "fraud-store"
+    ],
+    "seed": 363198,
+    "split": "double",
+    "tier": "hard",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-95",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "fraud-store"
+    ],
+    "seed": 622221,
+    "split": "double",
+    "tier": "hard",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-96",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "telemetry-store"
+    ],
+    "seed": 812722,
+    "split": "double",
+    "tier": "hard",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-97",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "driver-bff"
+    ],
+    "seed": 978212,
+    "split": "double",
+    "tier": "easy",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-98",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "ledger-db"
+    ],
+    "seed": 826215,
+    "split": "double",
+    "tier": "medium",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-99",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "telemetry-store"
+    ],
+    "seed": 28204,
+    "split": "double",
+    "tier": "hard",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-100",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "currencyservice"
+    ],
+    "seed": 296205,
+    "split": "double",
+    "tier": "hard",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-101",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "customer-portal"
+    ],
+    "seed": 155674,
+    "split": "double",
+    "tier": "easy",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-102",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "driver-bff"
+    ],
+    "seed": 238647,
+    "split": "double",
+    "tier": "easy",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-103",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "web-gateway"
+    ],
+    "seed": 898353,
+    "split": "double",
+    "tier": "easy",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-104",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "telemetry-store"
+    ],
+    "seed": 506726,
+    "split": "double",
+    "tier": "medium",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-105",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "redis-cache"
+    ],
+    "seed": 872319,
+    "split": "double",
+    "tier": "medium",
+    "world": "acme"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-106",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "customer-portal"
+    ],
+    "seed": 431866,
+    "split": "double",
+    "tier": "easy",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-107",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "redis-cache"
+    ],
+    "seed": 70264,
+    "split": "double",
+    "tier": "medium",
+    "world": "acme"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-108",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "frontend"
+    ],
+    "seed": 207840,
+    "split": "double",
+    "tier": "easy",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-109",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "telemetry-store"
+    ],
+    "seed": 352095,
+    "split": "double",
+    "tier": "hard",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-110",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "redis-cart"
+    ],
+    "seed": 113,
+    "split": "double",
+    "tier": "hard",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-111",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "geo-cache"
+    ],
+    "seed": 731858,
+    "split": "double",
+    "tier": "hard",
+    "world": "globex"
+  },
+  {
+    "change_kind": "config",
+    "id": "dbl-112",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "redis-cache"
+    ],
+    "seed": 552507,
+    "split": "double",
+    "tier": "hard",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-113",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "redis-cart"
+    ],
+    "seed": 422099,
+    "split": "double",
+    "tier": "medium",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-114",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "driver-bff"
+    ],
+    "seed": 918008,
+    "split": "double",
+    "tier": "easy",
+    "world": "globex"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-115",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "telemetry-store"
+    ],
+    "seed": 315453,
+    "split": "double",
+    "tier": "medium",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-116",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "geo-cache"
+    ],
+    "seed": 757740,
+    "split": "double",
+    "tier": "medium",
+    "world": "globex"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-117",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "ledger-db"
+    ],
+    "seed": 622798,
+    "split": "double",
+    "tier": "hard",
+    "world": "acme"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-118",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "frontend"
+    ],
+    "seed": 662427,
+    "split": "double",
+    "tier": "easy",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "code",
+    "id": "dbl-119",
+    "noise": {
+      "distractors": 0,
+      "flaky": false,
+      "missing": false
+    },
+    "roots": [
+      "redis-cart"
+    ],
+    "seed": 685209,
+    "split": "double",
+    "tier": "medium",
+    "world": "boutique"
+  },
+  {
+    "change_kind": "infra",
+    "id": "dbl-120",
+    "noise": {
+      "distractors": 2,
+      "flaky": true,
+      "missing": true
+    },
+    "roots": [
+      "ledger-db"
+    ],
+    "seed": 578805,
+    "split": "double",
+    "tier": "hard",
+    "world": "acme"
+  }
+]

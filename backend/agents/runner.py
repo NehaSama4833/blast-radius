@@ -96,6 +96,16 @@ class RulePolicy:
                 best, best_pts = h, pts
         top = ctx["ranking"]["candidates"][0]
         rank1 = next(c for c in ctx["ranking"]["candidates"] if c["candidate"] == best["service"])
+        pair = s.call("Lead", "rank_cause_pairs", {"alerting": ctx["alerting"], "until_ts": ctx["first_alert_ts"]}).data["pair"]
+        if pair:
+            a, b = pair["causes"]
+            reasons = [f"Two causes at once: {a} and {b} together explain {pair['explained']} of {ctx['n_alerting']} alerts. No single service fits as well."]
+            reasons += [f"{c} explains {', '.join(pair['explains'][c])}" + (f"; deploy {pair['deploys'][c]} went out shortly before the first alert." if pair["deploys"][c] else "; no deploy to it in the 2 hours before the first alert.")
+                        for c in (a, b)]
+            if pair["unexplained"]:
+                reasons.append(f"Still unexplained: {', '.join(pair['unexplained'])}.")
+            cites = [f"Service:{c}" for c in (a, b)] + [f"Deploy:{d}" for d in pair["deploys"].values() if d]
+            return dict(root_cause=None, root_causes=[a, b], confidence="medium", reasons=reasons, cites=cites, blames_deploy=None, best=None)
         multi = ctx["ranking"]["likely_multiple_causes"] or ctx["ranking"]["weak_fit"] or len(top["unexplained"]) >= 2
         if multi:
             reasons = [f"No single service explains the storm well: best fit {top['candidate']} scores {top['score']} and leaves {len(top['unexplained'])} alert(s) unexplained ({', '.join(top['unexplained'])}).",
@@ -200,14 +210,14 @@ def conclude(graph, s, d, hyps, board, ctx, alerting, push, t0):
         s.propose_action("Lead", action, d["root_cause"], args.get("deploy_id"),
                          f"{action} on {d['root_cause']}" + (f" (deploy {args['deploy_id']})" if args.get("deploy_id") else "") + f"; simulation: {v.data['summary']}", d["cites"])
         actions = s.proposed
-    rec = s.record_decision(d["root_cause"], d["confidence"], d["reasons"], d["cites"], blames_deploy=d["blames_deploy"])
-    push("Lead", f"Decision: {rec['root_cause']} ({rec['confidence']} confidence). " + " ".join(rec["reasons"]), kind="decision", decision=rec)
+    rec = s.record_decision(d["root_cause"], d["confidence"], d["reasons"], d["cites"], blames_deploy=d["blames_deploy"], root_causes=d.get("root_causes"))
+    push("Lead", f"Decision: {' and '.join(rec['root_causes']) or rec['root_cause']} ({rec['confidence']} confidence). " + " ".join(rec["reasons"]), kind="decision", decision=rec)
 
     best = d.get("best") or {}
     message = draft_message(rec, best, actions, ctx)
     graph.query("MATCH (:Investigation {id:$i})-[:CONCLUDED]->(d:Decision) SET d.message = $m", {"i": s.inv_id, "m": message})
     graph.query("MATCH (i:Investigation {id:$i}) SET i.duration_ms = $ms", {"i": s.inv_id, "ms": int((time.time() - t0) * 1000)})
-    result = dict(investigation=s.inv_id, root_cause=rec["root_cause"], confidence=rec["confidence"], reasons=rec["reasons"],
+    result = dict(investigation=s.inv_id, root_cause=rec["root_cause"], root_causes=rec["root_causes"], confidence=rec["confidence"], reasons=rec["reasons"],
                   claims=s.verification(), hypotheses=hyps, board=board, actions=actions, verification=verification,
                   impact=best.get("impact"), people=best.get("people"), precedent=best.get("precedent"), message=message,
                   duration_s=round(time.time() - t0, 2), alerting=alerting, blames_deploy=d["blames_deploy"],
@@ -223,6 +233,9 @@ def conclude(graph, s, d, hyps, board, ctx, alerting, push, t0):
 
 
 def draft_message(rec, best, actions, ctx):
+    if len(rec["root_causes"]) == 2:
+        return (f"[INCIDENT] {ctx['n_alerting']} services alerting. Likely TWO separate causes: {' and '.join(rec['root_causes'])} ({rec['confidence']} confidence). "
+                + " ".join(rec["reasons"]) + " Handle them as two incidents.")
     if rec["root_cause"] == "undetermined":
         return (f"[INCIDENT] {ctx['n_alerting']} services alerting. Root cause UNDETERMINED (low confidence): likely more than one cause or missing data. "
                 + " ".join(rec["reasons"]))

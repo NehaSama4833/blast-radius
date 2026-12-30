@@ -60,6 +60,12 @@ def rank_root_causes(alerting: list[str], top_k: int = 5) -> str:
 
 
 @mcp.tool()
+def rank_cause_pairs(alerting: list[str], until_ts: int, window_minutes: int = 120) -> str:
+    """Did two things break at once? Which two services explain the alerts together, or none if one cause is as good."""
+    return _run("rank_cause_pairs", alerting=alerting, until_ts=until_ts, window_minutes=window_minutes)
+
+
+@mcp.tool()
 def blast_radius(service: str) -> str:
     """What breaks if a service fails: failing now (sync) vs at risk (async), features, customers, ARR."""
     return _run("blast_radius", service=service)

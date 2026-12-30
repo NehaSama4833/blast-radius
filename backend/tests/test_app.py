@@ -229,3 +229,19 @@ def test_no_guess_no_round(client):
     ev = events(client.post("/api/investigate", json={"sandbox": sb}))
     assert not [e for e in ev if e["type"] == "game"]
     assert client.get("/api/scoreboard").json()["rounds"] == 0
+
+
+def test_break_two_at_once_names_two(client):
+    sb = client.post("/api/sandbox", json={"world": "acme"}).json()["sandbox"]
+    assert client.post("/api/chaos", json={"sandbox": sb, "two": True}).json()["n_alerts"] >= 4
+    assert client.post("/api/guess", json={"sandbox": sb, "service": "kafka"}).status_code == 400
+    res = events(client.post("/api/investigate", json={"sandbox": sb}))[-1]["result"]
+    assert res["root_cause"] == "undetermined" and len(res["root_causes"]) in (0, 2)       # both, or an honest "cannot tell"
+    assert client.post("/api/chaos", json={"sandbox": sb, "again": True}).status_code == 400
+
+
+def test_bring_your_own_traces(client):
+    from backend.tests.test_trace_import import SHOP
+    r = client.post("/api/import", json={"compose": SHOP}).json()
+    assert r["services"] == 5 and r["edges"] == 4
+    assert client.post("/api/import", json={"compose": "services:\n" + "  a: {}\n" * 4000}).status_code == 400

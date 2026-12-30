@@ -152,3 +152,16 @@ def test_branch_and_bound_matches_scoring_everyone():
             assert [key(r) for r in fast["candidates"]] == [key(r) for r in full["candidates"][:5]]
             assert fast["likely_multiple_causes"] == full["likely_multiple_causes"] and fast["cause_set"] == full["cause_set"]
         drop_graph("t_bb")
+
+
+def test_best_pair_needs_two_real_storms():
+    """Pure: two storms are split, one storm plus a flaky alert is not, and a tie stays "cannot tell"."""
+    from backend.tools.ranking import best_pair
+    predicts = {"db1": {"a", "b", "c"}, "db2": {"x", "y", "z"}, "twin": {"x", "y", "z"}, "q": {"q"}}
+    meta = {c: dict(monitored=False, layer="data") for c in predicts}
+    pair = lambda alerting, names, changed=(): best_pair(alerting, {c: predicts[c] & alerting for c in names if predicts[c] & alerting}, predicts, meta, set(changed))
+    storm = {"a", "b", "c", "x", "y", "z"}
+    assert pair(storm, ["db1", "db2"])["causes"] == ["db1", "db2"]
+    assert pair({"a", "b", "c", "q"}, ["db1", "q"]) is None                        # one storm and one flaky alert
+    assert pair(storm, ["db1", "db2", "twin"]) is None                              # db2 and twin look the same
+    assert pair(storm, ["db1", "db2", "twin"], ["twin"])["causes"] == ["db1", "twin"]    # until one of them was just deployed
