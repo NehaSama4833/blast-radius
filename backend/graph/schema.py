@@ -30,7 +30,7 @@ def ensure_schema(graph) -> None:
                 raise
     for label, prop in FULLTEXT_INDEXES:
         try:
-            graph.query("CALL db.idx.fulltext.createNodeIndex($label, $prop)", {"label": label, "prop": prop})
+            graph.query(f"CREATE FULLTEXT INDEX FOR (n:{label}) ON (n.{prop})")  # works on 4.18.3 and on newer servers, the procedure call changed
         except Exception as e:
             if "already" not in str(e).lower():
                 raise

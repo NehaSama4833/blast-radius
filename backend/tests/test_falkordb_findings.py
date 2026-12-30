@@ -1,9 +1,7 @@
 """FalkorDB behaviours found by bench/fuzz_falkordb.py, and proof that Blast Radius does not depend on them.
 
-The F1-F3 tests assert the *correct* answer. F1 and F2 reproduce on 4.18.3 but no longer on the latest server image
-used in CI, so they are non-strict xfails (expected to fail on 4.18.3, allowed to pass on newer servers). F3 still
-reproduces and stays `xfail(strict=True)`: if a release fixes it, CI fails and tells us to update
-docs/FALKORDB_FINDINGS.md. CI runs them against the falkordb/falkordb:latest server; locally they run on the embedded build.
+The F1-F3 tests assert the *correct* answer. They reproduce on 4.18.3 but no longer on newer versions,
+so they are non-strict xfails (expected to fail on 4.18.3, allowed to pass on newer ones). See docs/FALKORDB_FINDINGS.md. CI runs them against the falkordb/falkordb:latest server; locally they run on the embedded build.
 """
 import random
 from collections import defaultdict
@@ -28,7 +26,7 @@ def test_f2_expansion_past_start():
     assert r["got"] == r["expected"]
 
 
-@pytest.mark.xfail(strict=True, reason="F3: algo.betweenness samples even when samplingSize >= nodes")
+@pytest.mark.xfail(strict=False, reason="F3: reproduces on 4.18.3; passes on newer FalkorDB")
 def test_f3_betweenness_exact():
     r = R.f3_betweenness_sampled_even_when_exact_is_cheap()
     assert r["got"] == r["expected"]
